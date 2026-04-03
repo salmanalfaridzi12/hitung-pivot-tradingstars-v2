@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — VIP Member Area</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#C9A84C;--gold-light:#F0D080;--gold-dim:rgba(201,168,76,0.12);
+  --bg:#0A0A0F;--card:#111118;--card2:#16161F;--card3:#1A1A24;
+  --text:#F5F0E8;--text2:#B8B4C4;--muted:#7A7880;--border:rgba(201,168,76,0.15);
+  --border2:rgba(255,255,255,0.06);
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);min-height:100vh;color:var(--text)}
+.glow{position:fixed;top:-20%;right:-10%;width:600px;height:500px;background:radial-gradient(ellipse,rgba(201,168,76,0.055) 0%,transparent 65%);pointer-events:none;z-index:0}
+.grid{position:fixed;inset:0;background-image:linear-gradient(rgba(201,168,76,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,0.02) 1px,transparent 1px);background-size:64px 64px;z-index:0}
+
+/* NAVBAR */
+nav{position:relative;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:18px 32px;border-bottom:1px solid var(--border2);background:rgba(10,10,15,0.85);backdrop-filter:blur(12px)}
+.nav-brand{display:flex;align-items:center;gap:10px;font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--text);letter-spacing:-.01em}
+.nav-crown{width:32px;height:32px;border-radius:9px;background:var(--gold-dim);border:1px solid var(--border);display:flex;align-items:center;justify-content:center}
+.nav-right{display:flex;align-items:center;gap:16px}
+.user-chip{display:flex;align-items:center;gap:10px;padding:6px 12px 6px 6px;background:var(--card2);border:1px solid var(--border2);border-radius:100px}
+.user-avatar{width:30px;height:30px;border-radius:50%;background:var(--gold-dim);border:1px solid var(--border);object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:var(--gold);overflow:hidden}
+.user-avatar img{width:100%;height:100%;object-fit:cover}
+.user-name{font-size:13px;color:var(--text2)}
+.logout-btn{padding:7px 14px;background:transparent;border:1px solid var(--border2);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--muted);cursor:pointer;transition:all .2s}
+.logout-btn:hover{border-color:rgba(201,168,76,.3);color:var(--gold)}
+
+/* MAIN */
+main{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:48px 32px}
+
+.page-header{margin-bottom:40px}
+.page-label{display:inline-flex;align-items:center;gap:7px;background:var(--gold-dim);border:1px solid rgba(201,168,76,.22);border-radius:100px;padding:4px 12px;font-size:10.5px;font-weight:500;letter-spacing:.12em;color:var(--gold);text-transform:uppercase;margin-bottom:14px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.page-header h1{font-family:'Syne',sans-serif;font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.15}
+.page-header h1 span{background:linear-gradient(130deg,var(--gold-light),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.page-header p{font-size:14px;color:var(--muted);margin-top:8px;line-height:1.6}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:32px}
+.stat-card{background:var(--card);border:1px solid var(--border2);border-radius:16px;padding:22px 20px;position:relative;overflow:hidden}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),transparent)}
+.stat-label{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.stat-value{font-family:'Syne',sans-serif;font-size:28px;font-weight:700;color:var(--text)}
+.stat-sub{font-size:12px;color:var(--gold);margin-top:4px}
+
+/* CONTENT GRID */
+.content-grid{display:grid;grid-template-columns:1fr 340px;gap:20px;align-items:start}
+@media(max-width:860px){.content-grid{grid-template-columns:1fr}}
+
+/* SECTION CARD */
+.section-card{background:var(--card);border:1px solid var(--border2);border-radius:18px;overflow:hidden}
+.section-head{padding:20px 24px;border-bottom:1px solid var(--border2);display:flex;align-items:center;justify-content:space-between}
+.section-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;letter-spacing:-.01em}
+.section-badge{font-size:11px;padding:3px 10px;background:var(--gold-dim);border:1px solid rgba(201,168,76,.2);border-radius:100px;color:var(--gold)}
+.section-body{padding:24px}
+
+/* Placeholder content list */
+.content-list{display:flex;flex-direction:column;gap:12px}
+.content-item{display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--card2);border:1px solid var(--border2);border-radius:12px;transition:border-color .2s;cursor:pointer}
+.content-item:hover{border-color:rgba(201,168,76,.2)}
+.content-icon{width:40px;height:40px;border-radius:10px;background:var(--gold-dim);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.content-info{flex:1;min-width:0}
+.content-name{font-size:14px;font-weight:500;color:var(--text);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.content-meta{font-size:12px;color:var(--muted)}
+.content-arrow{color:var(--muted);font-size:16px;flex-shrink:0}
+
+/* INFO SIDE */
+.info-card{background:var(--card);border:1px solid var(--border2);border-radius:18px;overflow:hidden;margin-bottom:16px}
+.member-head{padding:24px;text-align:center;border-bottom:1px solid var(--border2);background:linear-gradient(180deg,var(--card3),var(--card))}
+.member-photo{width:64px;height:64px;border-radius:50%;background:var(--gold-dim);border:2px solid var(--border);margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600;color:var(--gold);overflow:hidden}
+.member-photo img{width:100%;height:100%;object-fit:cover}
+.member-fullname{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;color:var(--text);margin-bottom:4px}
+.member-username{font-size:13px;color:var(--muted)}
+.vip-pill{display:inline-flex;align-items:center;gap:5px;margin-top:10px;padding:4px 12px;background:var(--gold-dim);border:1px solid rgba(201,168,76,.25);border-radius:100px;font-size:11px;color:var(--gold);font-weight:500}
+.info-rows{padding:0}
+.info-row{display:flex;align-items:center;justify-content:space-between;padding:13px 20px;border-bottom:1px solid var(--border2);font-size:13px}
+.info-row:last-child{border-bottom:none}
+.info-key{color:var(--muted)}
+.info-val{color:var(--text2);font-weight:500}
+
+/* Telegram Link */
+.tg-link-card{background:rgba(33,150,243,0.06);border:1px solid rgba(33,150,243,0.18);border-radius:14px;padding:16px 18px;display:flex;align-items:center;gap:12px}
+.tg-icon{width:38px;height:38px;border-radius:10px;background:rgba(33,150,243,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.tg-info{flex:1}
+.tg-title{font-size:13px;font-weight:500;color:var(--text2);margin-bottom:3px}
+.tg-sub{font-size:12px;color:var(--muted)}
+.tg-open{padding:6px 14px;background:rgba(33,150,243,.15);border:1px solid rgba(33,150,243,.25);border-radius:8px;font-size:12px;color:#60B8F0;text-decoration:none;transition:all .2s;white-space:nowrap}
+.tg-open:hover{background:rgba(33,150,243,.25)}
+
+/* Loading state */
+.skeleton{background:linear-gradient(90deg,var(--card2) 25%,var(--card3) 50%,var(--card2) 75%);background-size:200% 100%;animation:shimmer 1.4s infinite;border-radius:8px;height:16px}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+@media(max-width:600px){main{padding:24px 16px}nav{padding:14px 16px}.stat-value{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<div class="grid"></div>
+
+<nav>
+  <div class="nav-brand">
+    <div class="nav-crown">
+      <svg width="17" height="17" viewBox="0 0 20 20" fill="none">
+        <path d="M3 15L4.8 8L8 12L10 4L12 12L15.2 8L17 15H3Z" stroke="#C9A84C" stroke-width="1.4" stroke-linejoin="round" fill="none"/>
+        <path d="M2.5 16.5H17.5" stroke="#C9A84C" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+    </div>
+    VIP Area
+  </div>
+  <div class="nav-right">
+    <div class="user-chip">
+      <div class="user-avatar" id="navAvatar">–</div>
+      <span class="user-name" id="navName">Loading...</span>
+    </div>
+    <button class="logout-btn" onclick="logout()">Keluar</button>
+  </div>
+</nav>
+
+<main>
+  <div class="page-header">
+    <div class="page-label"><div class="dot"></div>Member VIP</div>
+    <h1>Halo, <span id="greeting">...</span> 👋</h1>
+    <p>Kamu memiliki akses penuh ke semua konten eksklusif member VIP.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-label">Status Akses</div>
+      <div class="stat-value" style="color:var(--gold);font-size:20px;margin-top:4px">✓ Aktif</div>
+      <div class="stat-sub">Member Terverifikasi</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Login Terakhir</div>
+      <div class="stat-value" style="font-size:15px;margin-top:6px" id="loginTime">—</div>
+      <div class="stat-sub">via Telegram</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Konten Tersedia</div>
+      <div class="stat-value">12</div>
+      <div class="stat-sub">Update minggu ini</div>
+    </div>
+  </div>
+
+  <div class="content-grid">
+    <div>
+      <div class="section-card">
+        <div class="section-head">
+          <span class="section-title">Konten Eksklusif</span>
+          <span class="section-badge">VIP Only</span>
+        </div>
+        <div class="section-body">
+          <div class="content-list">
+            <!-- Ganti ini dengan konten VIP asli kamu -->
+            <div class="content-item">
+              <div class="content-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" stroke="#C9A84C" stroke-width="1.5"/></svg>
+              </div>
+              <div class="content-info">
+                <div class="content-name">Signal & Analisa Eksklusif</div>
+                <div class="content-meta">Update setiap hari</div>
+              </div>
+              <div class="content-arrow">›</div>
+            </div>
+            <div class="content-item">
+              <div class="content-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="#C9A84C" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="content-info">
+                <div class="content-name">Live Session & Webinar</div>
+                <div class="content-meta">Jadwal bulan ini</div>
+              </div>
+              <div class="content-arrow">›</div>
+            </div>
+            <div class="content-item">
+              <div class="content-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </div>
+              <div class="content-info">
+                <div class="content-name">Materi & E-Book Eksklusif</div>
+                <div class="content-meta">12 dokumen tersedia</div>
+              </div>
+              <div class="content-arrow">›</div>
+            </div>
+            <div class="content-item">
+              <div class="content-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </div>
+              <div class="content-info">
+                <div class="content-name">Forum Diskusi VIP</div>
+                <div class="content-meta">Komunitas member eksklusif</div>
+              </div>
+              <div class="content-arrow">›</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="info-card">
+        <div class="member-head">
+          <div class="member-photo" id="memberPhoto">–</div>
+          <div class="member-fullname" id="memberFullname">Loading...</div>
+          <div class="member-username" id="memberUsername">@...</div>
+          <div class="vip-pill">
+            <svg width="11" height="11" viewBox="0 0 20 20" fill="none"><path d="M10 1l2.5 5.5H18l-4.5 4 1.5 6L10 13l-5 3.5 1.5-6L2 7h5.5z" stroke="#C9A84C" stroke-width="1.5" fill="rgba(201,168,76,0.3)"/></svg>
+            Member VIP Aktif
+          </div>
+        </div>
+        <div class="info-rows">
+          <div class="info-row"><span class="info-key">Telegram ID</span><span class="info-val" id="infoId">—</span></div>
+          <div class="info-row"><span class="info-key">Login Sejak</span><span class="info-val" id="infoLogin">—</span></div>
+          <div class="info-row"><span class="info-key">Status</span><span class="info-val" style="color:#61C48F">● Aktif</span></div>
+        </div>
+      </div>
+
+      <div class="tg-link-card">
+        <div class="tg-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M21.05 2.024a.75.75 0 0 1 .935.936l-6.5 18.5a.75.75 0 0 1-1.37.113l-3.457-7.26-7.26-3.457a.75.75 0 0 1 .112-1.37l18.5-6.5z" stroke="#60B8F0" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="tg-info">
+          <div class="tg-title">Grup VIP Telegram</div>
+          <div class="tg-sub">Akses langsung ke grup</div>
+        </div>
+        <a href="https://t.me/YOUR_GROUP_LINK" target="_blank" class="tg-open">Buka →</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+// Load user data dari API
+async function loadUser() {
+  try {
+    const res  = await fetch('/api/me', { credentials: 'same-origin' });
+    const data = await res.json();
+
+    if (!data.success) {
+      window.location.href = '/';
+      return;
+    }
+
+    const u = data.user;
+    const fullname = [u.first_name, u.last_name].filter(Boolean).join(' ');
+
+    // Navbar
+    document.getElementById('navName').textContent = fullname;
+    document.getElementById('navAvatar').textContent = u.first_name?.[0] || '?';
+
+    // Greeting
+    document.getElementById('greeting').textContent = u.first_name;
+
+    // Login time stat
+    if (u.loginAt) {
+      const d = new Date(u.loginAt);
+      document.getElementById('loginTime').textContent =
+        d.toLocaleDateString('id-ID', { day:'numeric', month:'short', year:'numeric' });
+    }
+
+    // Member card
+    document.getElementById('memberFullname').textContent = fullname;
+    document.getElementById('memberUsername').textContent = u.username ? '@' + u.username : 'Tidak ada username';
+    document.getElementById('infoId').textContent = u.id;
+    document.getElementById('infoLogin').textContent = u.loginAt
+      ? new Date(u.loginAt).toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' })
+      : '—';
+
+    // Avatar photo
+    if (u.photo_url) {
+      const initials = document.getElementById('navAvatar').textContent;
+      document.getElementById('navAvatar').innerHTML = `<img src="${u.photo_url}" alt="avatar" onerror="this.parentElement.textContent='${initials}'">`;
+      const mp = document.getElementById('memberPhoto');
+      mp.innerHTML = `<img src="${u.photo_url}" alt="avatar" onerror="this.parentElement.textContent='${fullname[0]}'">`;
+    } else {
+      document.getElementById('memberPhoto').textContent = fullname[0] || '?';
+    }
+
+  } catch(e) {
+    console.error('Failed to load user:', e);
+    window.location.href = '/';
+  }
+}
+
+async function logout() {
+  if (!confirm('Yakin ingin keluar?')) return;
+  try {
+    await fetch('/auth/logout', { method: 'POST', credentials: 'same-origin' });
+  } catch(e) {}
+  window.location.href = '/';
+}
+
+loadUser();
+</script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIP Member Area — Login</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#C9A84C;--gold-light:#F0D080;--gold-dim:rgba(201,168,76,0.15);
+  --bg:#0A0A0F;--card:#111118;--card2:#16161F;
+  --text:#F5F0E8;--muted:#7A7880;--border:rgba(201,168,76,0.18);
+  --red:rgba(240,149,149,0.9);--red-bg:rgba(227,75,74,0.08);--red-border:rgba(227,75,74,0.25);
+  --green:rgba(97,196,143,0.9);--green-bg:rgba(29,158,117,0.08);--green-border:rgba(29,158,117,0.25);
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.glow-top{position:fixed;top:-15%;left:50%;transform:translateX(-50%);width:700px;height:500px;background:radial-gradient(ellipse,rgba(201,168,76,0.07) 0%,transparent 65%);pointer-events:none;z-index:0}
+.glow-bottom{position:fixed;bottom:-20%;right:-10%;width:500px;height:500px;background:radial-gradient(ellipse,rgba(87,70,175,0.05) 0%,transparent 65%);pointer-events:none;z-index:0}
+.grid{position:fixed;inset:0;background-image:linear-gradient(rgba(201,168,76,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,0.025) 1px,transparent 1px);background-size:64px 64px;z-index:0}
+.wrap{position:relative;z-index:1;width:100%;max-width:460px;padding:20px}
+
+/* Crown */
+.crown-area{display:flex;justify-content:center;margin-bottom:24px}
+.crown-box{width:76px;height:76px;border-radius:22px;background:linear-gradient(145deg,#1C1C28,#111118);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;box-shadow:0 0 50px rgba(201,168,76,0.1),inset 0 1px 0 rgba(201,168,76,0.12);animation:float 4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+
+/* Shine + Card */
+.shine{height:1px;background:linear-gradient(90deg,transparent 0%,var(--gold) 50%,transparent 100%);opacity:.5;margin-bottom:-1px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:40px 36px;box-shadow:0 40px 90px rgba(0,0,0,0.65)}
+
+/* Badge VIP */
+.badge{display:inline-flex;align-items:center;gap:7px;background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.22);border-radius:100px;padding:5px 14px;font-size:10.5px;font-weight:500;letter-spacing:.13em;color:var(--gold);text-transform:uppercase;margin-bottom:16px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+
+h1{font-family:'Syne',sans-serif;font-size:30px;font-weight:800;color:var(--text);line-height:1.18;letter-spacing:-.025em;margin-bottom:10px}
+h1 span{background:linear-gradient(130deg,var(--gold-light),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sub{font-size:14px;color:var(--muted);line-height:1.65;margin-bottom:30px}
+
+/* Requirement box */
+.req{background:var(--card2);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:12px;padding:16px 18px;margin-bottom:28px}
+.req-title{font-size:10.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.req-row{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:#9A97A8;line-height:1.5;margin-bottom:7px}
+.req-row:last-child{margin-bottom:0}
+
+/* Telegram Button area */
+.tg-area{display:flex;flex-direction:column;align-items:center;gap:14px}
+.tg-box{width:100%;display:flex;justify-content:center;align-items:center;padding:18px;background:rgba(33,150,243,0.055);border:1px solid rgba(33,150,243,0.18);border-radius:14px;transition:all .25s;min-height:64px;cursor:pointer;position:relative}
+.tg-box:hover{border-color:rgba(33,150,243,.38);background:rgba(33,150,243,.08)}
+
+/* Telegram manual button (fallback) */
+.tg-btn{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;background:#2AABEE;border:none;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:500;color:#fff;cursor:pointer;text-decoration:none;transition:background .2s;white-space:nowrap}
+.tg-btn:hover{background:#1A95D8}
+.tg-btn svg{flex-shrink:0}
+
+.help{font-size:12.5px;color:var(--muted);text-align:center;line-height:1.6}
+.help a{color:var(--gold);text-decoration:none;border-bottom:1px dashed rgba(201,168,76,.4);transition:color .2s}
+.help a:hover{color:var(--gold-light)}
+
+/* Alerts */
+.alert{display:none;border-radius:12px;padding:14px 16px;margin-top:14px;font-size:13px;line-height:1.6;text-align:center}
+.alert.show{display:block}
+.alert-error{background:var(--red-bg);border:1px solid var(--red-border);color:var(--red)}
+.alert-success{background:var(--green-bg);border:1px solid var(--green-border);color:var(--green)}
+.join-btn{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:8px 18px;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.3);border-radius:8px;font-size:13px;color:var(--gold);text-decoration:none;transition:all .2s}
+.join-btn:hover{background:rgba(201,168,76,.18);color:var(--gold-light)}
+
+/* Loading overlay */
+#loading{display:none;position:fixed;inset:0;background:rgba(10,10,15,.88);z-index:999;align-items:center;justify-content:center;flex-direction:column;gap:18px}
+#loading.show{display:flex}
+.spinner{width:42px;height:42px;border:2.5px solid rgba(201,168,76,.2);border-top-color:var(--gold);border-radius:50%;animation:spin .85s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin-text{font-size:13.5px;color:var(--muted);letter-spacing:.06em}
+
+footer{margin-top:22px;text-align:center;font-size:11px;color:#353440;letter-spacing:.04em}
+
+@media(max-width:480px){.card{padding:30px 22px}h1{font-size:24px}}
+</style>
+</head>
+<body>
+
+<div class="glow-top"></div>
+<div class="glow-bottom"></div>
+<div class="grid"></div>
+
+<div id="loading">
+  <div class="spinner"></div>
+  <div class="spin-text">Memverifikasi keanggotaan VIP...</div>
+</div>
+
+<div class="wrap">
+  <div class="crown-area">
+    <div class="crown-box">
+      <svg width="38" height="38" viewBox="0 0 38 38" fill="none">
+        <path d="M5 27L8 15L14 21L19 8L24 21L30 15L33 27H5Z" stroke="#C9A84C" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+        <path d="M4 29.5H34" stroke="#C9A84C" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="19" cy="8" r="2" fill="#C9A84C"/>
+        <circle cx="8" cy="15" r="2" fill="#C9A84C"/>
+        <circle cx="30" cy="15" r="2" fill="#C9A84C"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="shine"></div>
+  <div class="card">
+    <div class="badge"><div class="dot"></div>Exclusive Access</div>
+    <h1>Selamat Datang<br>di <span>Area VIP</span></h1>
+    <p class="sub">Halaman ini hanya bisa diakses oleh member aktif grup Telegram VIP kami.</p>
+
+    <div class="req">
+      <div class="req-title">Syarat Akses</div>
+      <div class="req-row">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;margin-top:1px"><circle cx="8" cy="8" r="6.5" stroke="#C9A84C" stroke-width="1.2"/><path d="M5.5 8L7 9.5L10.5 6" stroke="#C9A84C" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Sudah bergabung di grup Telegram VIP kami
+      </div>
+      <div class="req-row">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;margin-top:1px"><circle cx="8" cy="8" r="6.5" stroke="#C9A84C" stroke-width="1.2"/><path d="M5.5 8L7 9.5L10.5 6" stroke="#C9A84C" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Akun Telegram aktif dan tidak di-kick dari grup
+      </div>
+      <div class="req-row">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;margin-top:1px"><circle cx="8" cy="8" r="6.5" stroke="#C9A84C" stroke-width="1.2"/><path d="M5.5 8L7 9.5L10.5 6" stroke="#C9A84C" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Izinkan bot memverifikasi keanggotaan kamu
+      </div>
+    </div>
+
+    <div class="tg-area">
+      <div class="tg-box" id="tgBox">
+        <!-- 
+          Telegram Login Widget akan muncul di sini.
+          Ganti YOUR_BOT_USERNAME di bawah dengan username bot kamu.
+          data-auth-url harus sama dengan domain yang didaftarkan ke BotFather.
+        -->
+        <script
+          async
+          src="https://telegram.org/js/telegram-widget.js?22"
+          data-telegram-login="YOUR_BOT_USERNAME"
+          data-size="large"
+          data-auth-url="https://yourdomain.com/auth/telegram/callback-redirect"
+          data-onauth="onTelegramAuth(user)"
+          data-request-access="write"
+          data-userpic="true"
+          data-radius="10">
+        </script>
+      </div>
+
+      <div class="help">
+        Belum di grup VIP?
+        <a href="https://t.me/YOUR_GROUP_LINK" target="_blank" id="joinGroupLink">Klik di sini untuk bergabung</a>
+      </div>
+
+      <div class="alert alert-error" id="alertError">
+        <strong>Akses Ditolak</strong><br>
+        Akun Telegram kamu tidak ditemukan sebagai member aktif grup VIP.<br>
+        <a class="join-btn" href="https://t.me/YOUR_GROUP_LINK" target="_blank" id="joinBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M21.05 2.024a.75.75 0 0 1 .935.936l-6.5 18.5a.75.75 0 0 1-1.37.113l-3.457-7.26-7.26-3.457a.75.75 0 0 1 .112-1.37l18.5-6.5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          Gabung Grup VIP Sekarang
+        </a>
+      </div>
+
+      <div class="alert alert-success" id="alertSuccess">
+        ✓ Verifikasi berhasil! Mengalihkan ke dashboard...
+      </div>
+    </div>
+  </div>
+
+  <footer>© 2025 VIP Members Area · Secured with Telegram Login</footer>
+</div>
+
+<script>
+async function onTelegramAuth(user) {
+  // Tampilkan loading
+  document.getElementById('loading').classList.add('show');
+  document.getElementById('alertError').classList.remove('show');
+  document.getElementById('alertSuccess').classList.remove('show');
+
+  try {
+    const res = await fetch('/auth/telegram', {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify(user),
+      credentials: 'same-origin'
+    });
+
+    const data = await res.json();
+    document.getElementById('loading').classList.remove('show');
+
+    if (data.success) {
+      document.getElementById('alertSuccess').classList.add('show');
+      setTimeout(() => { window.location.href = data.redirect || '/dashboard'; }, 1200);
+    } else {
+      document.getElementById('alertError').classList.add('show');
+    }
+  } catch(e) {
+    document.getElementById('loading').classList.remove('show');
+    document.getElementById('alertError').innerHTML = '<strong>Error</strong><br>Gagal terhubung ke server. Silakan coba lagi.';
+    document.getElementById('alertError').classList.add('show');
+  }
+}
+
+// Cek query param error dari redirect
+const params = new URLSearchParams(window.location.search);
+if (params.get('error') === 'unauthorized') {
+  document.getElementById('alertError').classList.add('show');
+}
+</script>
+</body>
+</html>
